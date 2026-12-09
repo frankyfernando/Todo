@@ -1,11 +1,12 @@
 import './App.css';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import TodoInput from './component/TodoInput';
 import TodoList from './component/TodoList';
-
+import EditTodoList from './component/EditTodoList';
 function App() {
   const [todos, setTodos] = useState([]);
-  const inputTodo = useRef(null);
+  const [isEdit, setIsEdit] = useState(false);
+  const [editIndex, setEditIndex] = useState();
 
   // Menambahkan todo
   const addTodo = (todo) => {
@@ -21,10 +22,8 @@ function App() {
 
   // Mengedit Todo
   const editTodo = (index) => {
-    inputTodo.current.value = todos[index];
-    const newTodos = [...todos];
-    newTodos.splice(index, 1);
-    setTodos(newTodos);
+    setEditIndex(index);
+    setIsEdit(true);
   }
 
   return (
@@ -32,9 +31,11 @@ function App() {
       <header>To Do List</header>
       
       <div className='TodoContainer'>
-        <TodoInput inputTodo={inputTodo} addTodo={addTodo}/>
+        <TodoInput addTodo={addTodo}/>
         <TodoList editTodo={editTodo} todos={todos} removeTodos={removeTodos}/>
       </div>
+
+      {isEdit && <EditTodoList todos={todos} setTodos={setTodos} editIndex={editIndex} isEdit={isEdit} setIsEdit={setIsEdit}/>}
 
     </div>
   );

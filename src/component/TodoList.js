@@ -1,4 +1,6 @@
 import "./TodoList.css";
+import { FaTrash } from "react-icons/fa";
+import { MdEdit } from "react-icons/md";
 function TodoList(props){
     return(
         <div className="AddTodoList">
@@ -7,11 +9,11 @@ function TodoList(props){
                     {props.todos.map((todo, index) => {
                         return(
                             <li key={index}>
-                                <input type="checkbox" className="checkbox"/>
+                                <input ref={props.inputTodo} type="checkbox" className="checkbox"/>
                                 <p className="toDo">{todo}</p>
                                 <div className="buttonTodo">
-                                    <button className="edit" onClick={() => props.editTodo(index)}>Edit</button>
-                                    <button className="remove" onClick={() => props.removeTodos(index)}>Hapus</button>
+                                    <button className="edit" onClick={() => props.editTodo(index)}><MdEdit size="20px"/></button>
+                                    <button className="remove" onClick={() => props.removeTodos(index)}><FaTrash size="20px"/></button>
                                 </div>
                             </li>
                         )

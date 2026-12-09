@@ -1,5 +1,4 @@
 .inputTodo{
-    
     width: 300px;
     border: none;
     outline: none;
@@ -11,7 +10,7 @@
 .inputTodo::placeholder{
     color: rgb(134, 134, 133);
 }
-button{
+.submitButton{
     border: none;
     outline: none;
     background-color: black;

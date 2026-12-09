@@ -1,0 +1,69 @@
+.container{
+    position: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+}
+.editForm{
+    width: 350px;
+    height: auto;
+    border-radius: 20px;
+    background-color: white;
+    padding: 20px;
+}
+.header{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+.header h1{
+    margin: 0;
+    padding: 0;
+}
+.header p{
+    position: absolute;
+    right: 0;
+    font-weight: bold;
+    font-size: 20px;
+    cursor: pointer;
+}
+.inputContainer{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+.inputContainer label{
+    margin-bottom: 10px;
+}
+.inputContainer input{
+    outline: none;
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    height: 20px;
+    padding: 10px;
+}
+.inputContainer input:focus{
+    border: 1px solid rgb(0, 0, 0);
+}
+.button{
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+.button button{
+    color: white;
+    background: black;
+    width: 60px;
+    border-radius: 15px;
+    border: none;
+    outline: none;
+    padding: 15px;
+    cursor: pointer;
+}
